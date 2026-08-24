@@ -50,11 +50,23 @@ type FormWebhook = {
  * `formType` is matched against THIS map and nothing else. The caller never supplies a URL
  * or a field name — it picks one of these keys or it is ignored.
  *
- * Adding a form is an entry here plus its env var. /register is deliberately absent: it is
- * being wired separately, and adding a second entry blind would guess at both its field
- * names and its workflow.
+ * Adding a form is an entry here plus its env var — never a reused URL, since each form is a
+ * different workflow and a shared URL would tag and route every lead as the wrong thing.
+ *
+ * /register and /warranty-claim are deliberately absent, and are NOT waiting to be added:
+ * they reach GHL by the other path, an authenticated REST upsert from /api/persist, because
+ * they also have to attach stored R2 objects to the contact. Wiring them here as well would
+ * create the same lead twice.
  */
 const FORM_WEBHOOKS: Record<string, FormWebhook> = {
+  /* The general enquiry form. Its own workflow and its own tag (`contact-enquiry`) — an
+     enquiry is not a lead of the same kind as a wholesale application, and mixing the two
+     is exactly the automation crossfire lib/crmLabels.ts warns about.
+
+     `subject` is the customer's own choice from a fixed list on /contact ("Warranty claim",
+     "Where to buy", …), so it is worth forwarding: it is the only routing signal the
+     workflow gets. It is still an untrusted string — the select is client-side — so treat
+     it as a hint in GHL, never as a condition that grants anything. */
   contact: {
     env: "GHL_WEBHOOK_CONTACT_URL",
     channel: "contact",

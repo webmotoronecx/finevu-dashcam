@@ -124,9 +124,13 @@ function ContactForm() {
         replyTo: form.email,
         botcheck,
         turnstileToken: captcha,
-        // Forward the lead to its GHL workflow (FB-06). Named against the allowlist in
-        // lib/ghlWebhook.ts; the submission stays email-only until GHL_WEBHOOK_CONTACT_URL
-        // is set, so this is safe to ship ahead of the workflow being live.
+        // Copies the enquiry into its GHL workflow as well as the support inbox (FB-03),
+        // the same server-side path /become-a-retailer uses so it inherits the honeypot,
+        // Turnstile and the rate limit. The five field keys above are the allowlist in
+        // lib/ghlWebhook.ts — rename one here and it silently stops reaching the CRM.
+        //
+        // Stays email-only while GHL_WEBHOOK_CONTACT_URL is unset: that is both the
+        // fail-safe and the kill switch, and is what keeps local dev out of the live CRM.
         formType: "contact",
       },
     );

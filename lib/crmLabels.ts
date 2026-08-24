@@ -57,5 +57,9 @@ export const CRM_TAG: Record<CrmChannel, string> = {
   retailer: "retailer-application",
   registration: "product-registration",
   "warranty-claim": "warranty-claim",
+  /* Deliberately NOT bare "contact" — in GHL every record is a contact, so that tag would
+     read as "all of them" in a Smart List and segment nothing. This names the surface.
+     CONFIRMED against the live workflow's "Add Contact Tag" action on 2026-09-10; change
+     one and you must change the other, and nothing in the build can check it. */
   contact: "contact-enquiry",
 };

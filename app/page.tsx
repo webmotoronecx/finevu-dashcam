@@ -185,8 +185,8 @@ export default function Page() {
       <Hero
         theme="dark"
         image="/gx35/hero-poster.webp"
-        // GX35_Hero_Video_v2.mp4 is byte-identical to /gx35/hero.mp4, so this reuses that page's
-        // cuts rather than encoding a second copy of the same footage.
+        // Reuses the GX35 page's own hero cuts rather than keeping a second copy of the same
+        // footage here — these are the compressed desktop/mobile encodes, not the full master.
         video="/gx35/hero_desktop.mp4"
         mobileVideo="/gx35/hero_mobile.mp4"
         eyebrow="FineVu GX35 · 2-Channel QHD"

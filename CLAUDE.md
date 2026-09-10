@@ -383,8 +383,8 @@ ffmpeg -i input.mp4 -an \
 ```
 
 - `-g 1 -keyint_min 1 -sc_threshold 0` → keyframe on every frame (exact seeks).
-  This inflates file size (e.g. `hero_render.mp4` → `hero_render_scrub.mp4`,
-  ~6.7MB); keep the clip short and drop `fps`/`scale` if it gets large.
+  This inflates file size substantially (a past GX4K clip went 2.1 MB → 7.0 MB
+  under this recipe); keep the clip short and drop `fps`/`scale` if it gets large.
 - `-an` strips audio (video is `muted`), `+faststart` moves the moov atom up for
   progressive load, `-pix_fmt yuv420p` keeps it broadly decodable.
 - Verify with `ffprobe -select_streams v -show_frames -show_entries frame=pict_type input.mp4 | grep -c 'pict_type=I'`

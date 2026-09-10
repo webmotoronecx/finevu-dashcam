@@ -321,7 +321,7 @@ export default function Page() {
       {/* Hero */}
       <FullscreenHero
         id="top"
-        image="/retailer/hero.png"
+        image="/retailer/hero.webp"
         maxWidth="max-w-[760px]"
         overlay="gradient"
         stats={HERO_STATS}

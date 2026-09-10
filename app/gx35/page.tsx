@@ -432,8 +432,9 @@ export default function GX35Page() {
           light page background instead of GX4K’s near-black. */}
     
       <ScrollHero
-        // Re-encoded from hero.mp4 at the same 1920×1080 — the master ran ~12.7 Mbps, which is
-        // far past what a muted background loop needs. The 21.5 MB original is kept on disk.
+        // Re-encoded at the same 1920×1080 from a ~12.7 Mbps master, far past what a muted
+        // background loop needs. That 21.5 MB master is no longer on disk — it shipped in every
+        // deployment unused; recover it from git history if a re-encode is ever needed.
         video="/gx35/hero_desktop.mp4"
         // Below lg the browser fetches this instead, via <source media> — so a phone never pulls
         // the desktop file at all. The pin stays: unlike the scrub sections it reveals the beats.

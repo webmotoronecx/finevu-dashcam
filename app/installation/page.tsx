@@ -7,11 +7,12 @@ import { AddressAutocomplete } from "@/components/AddressAutocomplete";
 import { RequiredDot } from "@/components/RequiredDot";
 import { BookingCheckout } from "@/components/booking/BookingCheckout";
 import { COVERAGE_MESSAGES, isExcluded, loadPostcodeRows, resolveCoverage, type Coverage, type PostcodeRow } from "@/lib/data/installation-coverage";
+import { HALF_DAYS, HALF_DAY_LABEL, HALF_DAY_RANGE, halfDayFull, halfOfIso, type HalfDay } from "@/lib/booking/halfDay";
 import { Carousel } from "@/components/sections/Carousel";
 import { Accordion } from "@/components/Accordion";
 import { FullscreenHero } from "@/components/sections/FullscreenHero";
 import { motion } from "motion/react";
-import { useEffect, useMemo, useRef, useState, Fragment } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, Fragment } from "react";
 import Image from "next/image";
 import {
   ShieldCheck,
@@ -38,7 +39,6 @@ const fadeUp = {
 };
 
 const STATES = ["VIC", "NSW", "QLD", "SA", "WA", "TAS", "ACT", "NT"];
-const SLOTS = ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const DOWS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const TOTAL = 5;
@@ -53,7 +53,7 @@ const HERO_STATS = [
 
 const THREE = [
   { n: "1.", title: "Purchase from an authorised retailer", body: "Buy the GX4K or GX35 from an authorised FineVu retailer. The hardwire kit and power cable are already in the box — nothing extra to source.", img: "/installation/step-purchase.webp" },
-  { n: "2.", title: "Book your installation online", body: "Choose your model, confirm the install location, pick a date and time that suits you. $250 flat, paid at checkout — your slot is confirmed instantly.", img: "/installation/step-book.webp" },
+  { n: "2.", title: "Book your installation online", body: "Choose your model, confirm the install location, pick a date and whether a morning or afternoon suits you. $250 flat, paid at checkout — your booking is confirmed instantly.", img: "/installation/step-book.webp" },
   { n: "3.", title: "Your installer comes to you", body: "A certified installer arrives at your home or workplace, fits the camera cleanly, conceals all cabling, configures everything and tests it before handover.", img: "/installation/step-install.webp" },
 ];
 
@@ -146,20 +146,30 @@ const VEHICLE_YEAR_MIN = 1980;
 const dateKey = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
-// Slots arrive as ISO strings with a +10:00 offset. Formatting in the booking timezone
-// keeps the displayed time correct for a customer browsing from another state.
-const SLOT_FORMAT = new Intl.DateTimeFormat("en-AU", {
-  hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Australia/Melbourne",
-});
-const formatSlot = (iso: string) => SLOT_FORMAT.format(new Date(iso)).toUpperCase();
+// Slots arrive as ISO strings with a +10:00 offset. The customer is never shown one — step
+// 3 offers Morning/Afternoon — but they are still what gets booked, so halfOfIso() reads
+// the hour in the BOOKING timezone rather than the browser's. See lib/booking/halfDay.ts.
 
 type AvailabilityState = {
   status: "loading" | "ready" | "unconfigured" | "error";
   byDate: Record<string, string[]>;
+  /**
+   * Re-reads the calendar. Called when a hold fails because someone else took the slot.
+   *
+   * It matters more now that step 3 offers halves rather than times: the wizard holds the
+   * earliest free slot in the chosen half, so losing 9:00 AM out of a morning that still
+   * has 10:00 AM free would otherwise bounce the customer back to a stale Morning button
+   * that resolves to the very slot they just lost.
+   */
+  refresh: () => void;
 };
 
 function useAvailability(): AvailabilityState {
-  const [state, setState] = useState<AvailabilityState>({ status: "loading", byDate: {} });
+  const [state, setState] = useState<Omit<AvailabilityState, "refresh">>({ status: "loading", byDate: {} });
+  // Bumped to re-run the fetch. A counter rather than a boolean so consecutive retries
+  // each trigger one.
+  const [nonce, setNonce] = useState(0);
+  const refresh = useCallback(() => setNonce((n) => n + 1), []);
   useEffect(() => {
     let cancelled = false;
     fetch("/api/booking/slots")
@@ -182,8 +192,8 @@ function useAvailability(): AvailabilityState {
       })
       .catch(() => { if (!cancelled) setState({ status: "error", byDate: {} }); });
     return () => { cancelled = true; };
-  }, []);
-  return state;
+  }, [nonce]);
+  return { ...state, refresh };
 }
 
 /**
@@ -299,6 +309,8 @@ function BookingWizard() {
   const [invalid, setInvalid] = useState<Record<string, boolean>>({});
   const [date, setDate] = useState<Date | null>(null);
   const [dateLabel, setDateLabel] = useState("");
+  // What the customer picked, in their words — "Morning (8:00 AM – 12:00 PM)". The ISO
+  // start time behind it lives in form.slot; this is only ever for display.
   const [slotLabel, setSlotLabel] = useState("");
   const [ref, setRef] = useState("");
   const [sessionId, setSessionId] = useState("");
@@ -329,12 +341,30 @@ function BookingWizard() {
     return last ? new Date(`${last}T00:00:00`).toLocaleDateString("en-AU", { day: "numeric", month: "long" }) : "";
   }, [avail.byDate]);
   const selectedKey = date ? dateKey(date) : "";
-  // form.slot holds the ISO start time (what a booking will be created from); slotLabel
-  // holds what the customer sees. In fallback mode there are no ISO times, so the label
-  // doubles as the value.
-  const slotOptions: { value: string; label: string }[] = fallbackAvailability
-    ? SLOTS.map((s) => ({ value: s, label: s }))
-    : (avail.byDate[selectedKey] ?? []).map((iso) => ({ value: iso, label: formatSlot(iso) }));
+  /**
+   * The half-days offered for the selected date (client email 2026-09-08 — AM/PM
+   * preference, not on-the-hour times).
+   *
+   * `value` is still a real ISO start time, deliberately: it is the EARLIEST free slot in
+   * that half, and it is what gets held, re-checked and paid for. Choosing the earliest
+   * rather than any other slot in the half maximises the room an installer has to move the
+   * job later in the window without leaving it.
+   *
+   * A half with no free slot is not listed at all, on the same rule the date grid follows:
+   * a day is bookable if and only if the calendar says so. Never synthesise a half.
+   *
+   * In fallback mode (local dev, no GHL keys) there are no ISO times, so the label doubles
+   * as the value — the wizard stays walkable and nothing can be booked anyway.
+   */
+  const slotOptions: { value: string; half: HalfDay }[] = useMemo(() => {
+    if (fallbackAvailability) return HALF_DAYS.map((h) => ({ value: HALF_DAY_LABEL[h], half: h }));
+    const iso = avail.byDate[selectedKey] ?? [];
+    return HALF_DAYS.flatMap((h) => {
+      // Sorted because "earliest" must not depend on the order GHL happened to return.
+      const inHalf = iso.filter((t) => halfOfIso(t) === h).sort();
+      return inHalf.length ? [{ value: inHalf[0], half: h }] : [];
+    });
+  }, [fallbackAvailability, avail.byDate, selectedKey]);
   const bookRef = useRef<HTMLDivElement>(null);
   // Prefetched so step-2 validation stays synchronous. Null until it lands (or if it
   // fails), in which case resolveCoverage falls back to the coarse range table.
@@ -410,10 +440,17 @@ function BookingWizard() {
     scrollTop();
   }
 
-  /** Someone else took the slot between step 3 and step 5. Send them back to re-pick. */
+  /**
+   * Someone else took the slot between step 3 and step 5. Send them back to re-pick.
+   *
+   * The re-read is load-bearing now that step 3 offers halves: availability is otherwise
+   * fetched once at mount, so "Morning" would still resolve to the 9:00 AM we just lost
+   * and fail again — even though the same morning may still have 10:00 AM free.
+   */
   function slotTaken(message: string) {
     setForm((f) => ({ ...f, slot: null }));
     setSlotLabel("");
+    avail.refresh();
     setStep(3);
     setHint({ msg: message, cls: "err" });
     scrollTop();
@@ -426,7 +463,7 @@ function BookingWizard() {
       ["Install", "Professional hardwire install"],
       ["Location", (form.place ? form.place + " — " : "") + [form.street, form.suburb, form.stateAu, form.postcode].filter(Boolean).join(", ")],
       ["Date", dateLabel || "—"],
-      ["Time", slotLabel || "—"],
+      ["Preferred time", slotLabel || "—"],
     ];
     // Optional step-4 fields. Shown only when filled, so the customer can see they weren't
     // dropped. They DO have a destination now: both ride on the Checkout session metadata
@@ -561,7 +598,7 @@ function BookingWizard() {
           {step === 3 && (
             <div>
               <h3 className="text-[22px] font-semibold text-[#1d1d1f]">Choose a date and time</h3>
-              <p className="mt-2 max-w-[600px] text-[18px] leading-[1.6] text-[#6e6e73]">Select a date that suits you, then a start time. Only dates and times our installers are actually free are shown. Most installations take 60–90 minutes.</p>
+              <p className="mt-2 max-w-[600px] text-[18px] leading-[1.6] text-[#6e6e73]">Select a date that suits you, then whether you’d prefer a morning or afternoon appointment. Only dates and times our installers are actually free are shown. Most installations take 60–90 minutes, and your installer will call ahead on the day to confirm their arrival time.</p>
               <span className={FLABEL} id="wiz-date-label">Date<RequiredDot /></span>
               {avail.status === "error" ? (
                 <p className="text-[15px] leading-[1.6] text-[#D93816]">
@@ -607,21 +644,26 @@ function BookingWizard() {
               )}
               {avail.status !== "error" && (
                 <>
-                  <span className={FLABEL} id="wiz-slot-label">Start time<RequiredDot /></span>
+                  <span className={FLABEL} id="wiz-slot-label">Preferred time<RequiredDot /></span>
                   {!date ? (
-                    <p className="text-[14px] text-[#6e6e73]">Choose a date to see available start times.</p>
+                    <p className="text-[14px] text-[#6e6e73]">Choose a date to see what’s available.</p>
                   ) : slotOptions.length === 0 ? (
-                    <p className="text-[14px] text-[#6e6e73]">No start times left on that date — please choose another.</p>
+                    <p className="text-[14px] text-[#6e6e73]">Nothing left on that date — please choose another.</p>
                   ) : (
-                    <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 md:grid-cols-5" role="group" aria-labelledby="wiz-slot-label ">
+                    /* Two wide buttons rather than the old chip grid: there are at most two
+                       options, and the hour range has to fit on the button. */
+                    <div className="grid gap-2.5 sm:grid-cols-2" role="group" aria-labelledby="wiz-slot-label">
                       {slotOptions.map((s) => (
                         <button key={s.value} type="button" aria-pressed={form.slot === s.value}
-                          onClick={() => { set("slot", s.value); setSlotLabel(s.label); setHint({ msg: "", cls: "" }); }}
-                          className={`rounded-full border-[1.5px] px-3 py-2.5 text-[.85rem] font-medium transition-colors ${form.slot === s.value ? "border-[var(--finevu-orange)] bg-[#fef2e5] text-[var(--finevu-orange)]" : "border-[#e7e7ea] text-[#1d1d1f] hover:border-[#9c9ca3]"}`}>{s.label}</button>
+                          onClick={() => { set("slot", s.value); setSlotLabel(halfDayFull(s.half)); setHint({ msg: "", cls: "" }); }}
+                          className={`rounded-[12px] border-[1.5px] px-4 py-3 text-left transition-colors ${form.slot === s.value ? "border-[var(--finevu-orange)] bg-[#fef2e5]" : "border-[#e7e7ea] hover:border-[#9c9ca3]"}`}>
+                          <span className={`block text-[.95rem] font-semibold ${form.slot === s.value ? "text-[var(--finevu-orange)]" : "text-[#1d1d1f]"}`}>{HALF_DAY_LABEL[s.half]}</span>
+                          <span className="mt-0.5 block text-[.8rem] text-[#6e6e73]">{HALF_DAY_RANGE[s.half]}</span>
+                        </button>
                       ))}
                     </div>
                   )}
-                  {invalid.slot && <p className={ERR}>Select a start time.</p>}
+                  {invalid.slot && <p className={ERR}>Select a preferred time.</p>}
                 </>
               )}
             </div>

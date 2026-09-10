@@ -8,7 +8,7 @@
 
 import { Resend } from "resend";
 import { BUSINESS, abnIsPlaceholder, formatAud, gstComponentCents } from "@/lib/data/business";
-import { BOOKING_TIMEZONE } from "@/lib/ghl";
+import { BOOKING_TIMEZONE, halfDayFull, halfOfIso } from "@/lib/booking/halfDay";
 
 const FROM_EMAIL = process.env.CONTACT_FROM_EMAIL || "FineVu Australia <onboarding@resend.dev>";
 
@@ -30,14 +30,31 @@ export type ConfirmationInput = {
 const escapeHtml = (v: string) =>
   v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+/**
+ * "Monday, 14 September 2026 — Morning (8:00 AM – 12:00 PM)".
+ *
+ * The half-day, not the exact start time, because that is what the customer chose at step
+ * 3 (client email 2026-09-08). A booking IS still held at a real time — input.slot — but
+ * printing it here would promise an arrival time nobody agreed to, and would contradict
+ * the wizard's own summary.
+ *
+ * Falls back to the full timestamp if the half cannot be read, which is strictly better
+ * than a confirmation with no "when" at all.
+ */
 function formatSlot(iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
-  return new Intl.DateTimeFormat("en-AU", {
+  const day = new Intl.DateTimeFormat("en-AU", {
     weekday: "long", day: "numeric", month: "long", year: "numeric",
-    hour: "numeric", minute: "2-digit", hour12: true,
     timeZone: BOOKING_TIMEZONE,
   }).format(d);
+  const half = halfOfIso(iso);
+  if (!half) {
+    return `${day}, ${new Intl.DateTimeFormat("en-AU", {
+      hour: "numeric", minute: "2-digit", hour12: true, timeZone: BOOKING_TIMEZONE,
+    }).format(d)}`;
+  }
+  return `${day} — ${halfDayFull(half)}`;
 }
 
 export function renderBookingConfirmation(input: ConfirmationInput) {

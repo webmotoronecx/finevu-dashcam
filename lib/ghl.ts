@@ -13,6 +13,7 @@
 // calendar's autoConfirm: true, and still occupies the slot. That is what makes the
 // hold-then-confirm booking flow (Option B) possible.
 
+import { BOOKING_TIMEZONE } from "@/lib/booking/halfDay";
 import { CRM_SOURCE, CRM_TAG, type CrmChannel } from "@/lib/crmLabels";
 
 const API_BASE = "https://services.leadconnectorhq.com";
@@ -21,8 +22,10 @@ const API_VERSION = "2021-04-15";
 /** Contacts endpoints are versioned separately — using the calendar version 404s. */
 const CONTACTS_VERSION = "2021-07-28";
 
-/** The zone every slot is expressed in. Matches the calendar's own timezone in GHL. */
-export const BOOKING_TIMEZONE = "Australia/Melbourne";
+// Defined in lib/booking/halfDay.ts, not here: the booking wizard is a client component
+// and needs the same zone to split slots into Morning/Afternoon, but must never import
+// this module. Re-exported so existing importers are unaffected.
+export { BOOKING_TIMEZONE };
 
 /** How far ahead to ask for. GHL's own "date range" setting can cut this shorter. */
 export const BOOKING_WINDOW_DAYS = 28;

@@ -108,7 +108,10 @@ export async function POST(req: Request) {
     return bad("invalid", "Please complete your address, including a 4-digit postcode.");
   }
   if (isExcluded(stateAu, postcode)) return bad("excluded", COVERAGE_MESSAGES.excludedBooking, 422);
-  if (!slot || Number.isNaN(new Date(slot).getTime())) return bad("invalid", "Please select a start time.");
+  // Still an exact ISO start time on the wire: step 3 shows Morning/Afternoon, but the
+  // wizard resolves that to the earliest free slot in the half before posting, so nothing
+  // about the hold, the collision check or the calendar changed. See lib/booking/halfDay.ts.
+  if (!slot || Number.isNaN(new Date(slot).getTime())) return bad("invalid", "Please select a preferred time.");
   if (!name) return bad("invalid", "Please enter your name.");
   if (!/^[\d\s+()-]{8,}$/.test(phone)) return bad("invalid", "Please enter a valid mobile number.");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return bad("invalid", "Please enter a valid email address.");
@@ -167,7 +170,11 @@ export async function POST(req: Request) {
           {
             ok: false,
             reason: "slot_taken",
-            message: "Sorry — that time was just booked by someone else. Please choose another.",
+            // Deliberately says "appointment", not "that time": step 3 offers Morning or
+            // Afternoon, so naming a time the customer was never shown would be confusing.
+            // The wizard re-reads availability before showing this, so the half they picked
+            // may well still be offered — backed by a later slot.
+            message: "Sorry — that appointment was just taken. Please choose another time.",
           },
           { status: 409 },
         );

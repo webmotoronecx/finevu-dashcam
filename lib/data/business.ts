@@ -9,7 +9,7 @@
  * ⚠️ PLACEHOLDER — NOT A REAL ABN. Must be replaced before the first live payment.
  *
  * For a sale over $82.50 including GST the ATO requires a tax invoice to carry the
- * seller's identity and ABN, and $250 is well over that. `/installation` promises the
+ * seller's identity and ABN, and $275 is well over that. `/installation` promises the
  * customer a tax receipt and installation-terms.ts states prices include GST, so shipping
  * this placeholder would mean issuing invoices that are not valid tax invoices.
  *

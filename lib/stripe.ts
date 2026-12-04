@@ -10,8 +10,8 @@
 
 import Stripe from "stripe";
 
-/** $250.00 AUD, in minor units. Server-side ONLY — never read an amount from a request. */
-export const INSTALLATION_PRICE_CENTS = 25_000;
+/** $275.00 AUD inc. GST, in minor units (was $250 until 2026-09 — CA-90). Server-side ONLY — never read an amount from a request. */
+export const INSTALLATION_PRICE_CENTS = 27_500;
 export const CURRENCY = "aud";
 
 /**
@@ -102,7 +102,7 @@ export async function createBookingSession(meta: BookingMetadata): Promise<Booki
     // card, not separate entries here, which is why the artwork can promise Apple Pay.
     //
     // Klarna, Zip and Link were deliberately EXCLUDED rather than overlooked — offering
-    // BNPL on a $250 service is a business decision, not a default to inherit. To add any
+    // BNPL on a $275 service is a business decision, not a default to inherit. To add any
     // method, update public/installation/we-accept.svg and its alt text in the same commit.
     payment_method_types: ["card"],
     customer_email: meta.email,

@@ -94,7 +94,7 @@ async function paidCharge(appointmentId) {
   const pi = await stripeApi("/payment_intents", {
     method: "POST",
     form: new URLSearchParams({
-      amount: String(25000),
+      amount: String(27500),
       currency: "aud",
       "payment_method_types[]": "card",
       payment_method: "pm_card_visa",
@@ -303,7 +303,7 @@ async function run() {
   const sessionObject = {
     id: sessionId,
     object: "checkout_session",
-    amount_total: 25000,
+    amount_total: 27500,
     currency: "aud",
     payment_status: "paid",
     customer_details: { email: customer().email },
@@ -392,7 +392,7 @@ async function run() {
 
     // --- a partial refund must NOT cancel the job ------------------------------
     const partial = await sendWebhook("charge.refunded", {
-      ...charge, object: "charge", amount: 25000, amount_refunded: 5000,
+      ...charge, object: "charge", amount: 27500, amount_refunded: 5000,
     });
     eq("partial refund is accepted", partial.status, 200);
     const afterPartial = (await ghl(`/calendars/events/appointments/${rid}`)).data?.appointment ?? {};
@@ -442,7 +442,7 @@ async function run() {
 
     // --- nothing resolvable at all --------------------------------------------
     const orphan = await sendWebhook("charge.refunded", {
-      id: "ch_e2e_orphan", object: "charge", amount: 25000, amount_refunded: 25000, metadata: {},
+      id: "ch_e2e_orphan", object: "charge", amount: 27500, amount_refunded: 27500, metadata: {},
     });
     eq("a refund we cannot trace does not crash", orphan.status, 200);
     check("  (check the server log for 'REFUNDED BUT NO appointmentId')", true);

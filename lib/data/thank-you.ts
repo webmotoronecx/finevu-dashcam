@@ -82,7 +82,7 @@ export const thankYouVariants: Record<string, ThankYouVariant> = {
   // step 6 from server state — a real reference, a real payment, and wording that upgrades
   // from "Payment received" to "Booking confirmed" once the webhook promotes the
   // appointment. It never navigates here, and the variant that used to sit here said
-  // "Booking request sent" for a customer who had just paid $250. Leaving it in place kept
+  // "Booking request sent" for a customer who had just paid $275. Leaving it in place kept
   // a reachable URL that contradicted the product, so /thank-you/installation now 404s.
 };
 

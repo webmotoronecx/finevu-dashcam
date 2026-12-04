@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import { COVERAGE_MESSAGES, isExcluded } from "@/lib/data/installation-coverage";
 import {
   createHeldAppointment,
   findHeldAppointment,
@@ -107,7 +106,9 @@ export async function POST(req: Request) {
   if (!street || !suburb || !stateAu || !/^\d{4}$/.test(postcode)) {
     return bad("invalid", "Please complete your address, including a 4-digit postcode.");
   }
-  if (isExcluded(stateAu, postcode)) return bad("excluded", COVERAGE_MESSAGES.excludedBooking, 422);
+  // No NT block: NT became serviceable on 2026-09-30 (monday 13122278195, CA-12). The
+  // server deliberately does no coverage check — an unserviced postcode can still book
+  // and is confirmed by ops, exactly as the wizard tells the customer.
   // Still an exact ISO start time on the wire: step 3 shows Morning/Afternoon, but the
   // wizard resolves that to the earliest free slot in the half before posting, so nothing
   // about the hold, the collision check or the calendar changed. See lib/booking/halfDay.ts.

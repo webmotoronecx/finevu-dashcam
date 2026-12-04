@@ -8,7 +8,7 @@ import { RequiredDot } from "@/components/RequiredDot";
 import { Turnstile, TURNSTILE_ENABLED } from "@/components/Turnstile";
 import { submitForm } from "@/lib/submitForm";
 import { BookingCheckout } from "@/components/booking/BookingCheckout";
-import { COVERAGE_MESSAGES, isExcluded, loadPostcodeRows, resolveCoverage, type Coverage, type PostcodeRow } from "@/lib/data/installation-coverage";
+import { COVERAGE_MESSAGES, loadPostcodeRows, resolveCoverage, type Coverage, type PostcodeRow } from "@/lib/data/installation-coverage";
 import { HALF_DAYS, HALF_DAY_LABEL, HALF_DAY_RANGE, halfDayFull, halfOfIso, type HalfDay } from "@/lib/booking/halfDay";
 import { Carousel } from "@/components/sections/Carousel";
 import { Accordion } from "@/components/Accordion";
@@ -82,7 +82,7 @@ const FAQS = [
   { q: "Why is hardwire the standard install?", a: "Hardwiring connects your FineVu to the vehicle’s fuse box using the hardwire kit already included in your box, so the camera can keep recording while the ignition is off. It unlocks parking mode and FineVu’s battery protection system, which powers the camera down before your car’s battery runs low — and it’s the part that genuinely benefits from professional hands. If you only want recording while driving, the included power cable is a simple plug-in DIY setup, so there’s no need to book an install for that." },
   { q: "Is it safe for my vehicle’s electronics?", a: "Yes. Our installers use non-invasive fuse-tap connections matched to your vehicle — factory wiring is never cut or spliced. Cabling is routed behind existing trim, and everything is tested before handover, so your car’s electronics and manufacturer warranty stay protected." },
   { q: "How much does it cost?", a: "Installation is one flat rate of $250 — every vehicle, whether you’ve chosen the GX4K or GX35. It covers the full front-and-rear hardwire installation, configuration and system test. The $250 is paid at the time of booking, and your tax receipt is emailed to you as soon as payment clears." },
-  { q: "What areas are covered?", a: "Our network covers all major metro areas and a growing list of regional centres, and we’re expanding. If we can’t reach you right now, we’ll let you know promptly and help you find a suitable local option. Installation is not currently available in the Northern Territory." },
+  { q: "What areas are covered?", a: "Our network covers all major metro areas and a growing list of regional centres, and we’re expanding. If we can’t reach you right now, we’ll let you know promptly and help you find a suitable local option." },
   { q: "Can I reschedule or cancel my booking?", a: "Of course. Plans change — just call us on 1800 818 288 at least 24 hours before your appointment and we’ll move it to a time that suits. There’s no fee to reschedule with notice." },
 ];
 
@@ -415,9 +415,8 @@ function BookingWizard() {
     if (Object.keys(inv).length > 0) { setHint({ msg: "", cls: "" }); return false; }
 
     if (s === 2) {
-      // Address is complete — now answer the coverage question. Excluded is a hard stop;
-      // anything else is a message that deliberately carries over onto step 3.
-      if (isExcluded(form.stateAu, form.postcode)) { setHint({ msg: COVERAGE_MESSAGES.excludedBooking, cls: "err" }); return false; }
+      // Address is complete — now answer the coverage question. Nothing blocks here (the NT
+      // hard stop was removed 2026-09-30); the message deliberately carries over onto step 3.
       setHint(resolveCoverage(form.postcode, pcRows, true)); return true;
     }
     // No step 5 here on purpose. Card validation belongs to Stripe, inside its own
@@ -1022,7 +1021,6 @@ function ServiceArea() {
               <span className="flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-[5px] bg-[#9a9da5]" />Regional — confirmed at booking</span>
             </div>
             <PostcodeCheck enquiring={open} onEnquire={setEnquiryPc} onReset={() => setEnquiryPc(null)} />
-            <p className="mt-5 text-[12px] leading-[18px] text-[#9a9da5]">Installation is not currently available in the Northern Territory.</p>
           </motion.div>
           {open && (
             <motion.div key="form" layout initial={{ opacity: 0, x: 48 }} animate={{ opacity: 1, x: 0, transition: { ...transition, delay: 0.12 } }} exit={{ opacity: 0, x: 48 }} className={`flex items-center ${PANEL_H}`}>

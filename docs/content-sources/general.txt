@@ -73,8 +73,14 @@ Coverage area:    ANCHORED IN CODE — lib/data/installation-coverage.ts is the 
   longer evidence either way. The IT list supersedes it.)
 
   Narrowing coverage is the safe direction; do not widen it without a source. Tracked as
-  CA-78 (data) and FA-23 (wiring). NT exclusion is separate and confirmed — it stays
-  regardless, and is the ONLY hard block in the booking flow.
+  CA-78 (data) and FA-23 (wiring).
+
+  NT: SERVICEABLE as of 2026-09-30 (Tony Noonan, monday 13122278195). The former NT hard
+  block is removed from the checker, wizard and /api/booking/create, and all NT rows (51 on
+  staging's regenerated au-postcodes.json) are flagged supported. This is a client
+  instruction, not regenerated polygon data — the generator repo's CSV needs the same edit
+  or the next regeneration reverts it. The exclusion was the ONLY hard block in the
+  booking flow and there is now none.
 
   STATUS 2026-08-05 (ops): PENDING IT. The real serviced-postcode list is coming from the
   internal IT team; until it lands, au-postcodes.json stays provisional and defect 1 above

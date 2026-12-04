@@ -869,7 +869,12 @@ function PostcodeCheck({ enquiring, onEnquire, onReset }: { enquiring: boolean; 
       {/* Same silent-message problem as the wizard hint: the checker's whole output is this
           one line, so without a live region pressing Check announces nothing. */}
       <LiveHint {...result} />
-      {result.msg && <p className={`mt-3.5 text-[.83rem] font-medium ${hintColor[result.cls]}`}>{result.msg}</p>}
+      {result.msg && (
+        <p className={`mt-3.5 text-[.83rem] font-medium ${hintColor[result.cls]}`}>
+          {result.msg}
+          {result.cls === "ok" && <> <a href="#book" className="whitespace-nowrap font-semibold text-[var(--finevu-orange)] underline underline-offset-2 hover:no-underline">Book now →</a></>}
+        </p>
+      )}
       {result.enquire && !enquiring && (
         <button type="button" onClick={() => onEnquire(checkedPc)} className="cta-hover mt-4 rounded-full border border-[var(--finevu-orange)] px-[22px] py-2.5 text-[13px] font-semibold uppercase leading-[20px] text-[var(--finevu-orange)] transition-colors hover:bg-[#fff1e8]">Ask About Fitment Options</button>
       )}

@@ -20,7 +20,7 @@
  */
 
 /** The website surfaces that create contacts. */
-export type CrmChannel = "booking" | "retailer" | "registration" | "warranty-claim" | "contact";
+export type CrmChannel = "booking" | "retailer" | "registration" | "warranty-claim" | "contact" | "fitment";
 
 /**
  * The Source written onto the contact record.
@@ -36,6 +36,7 @@ export const CRM_SOURCE: Record<CrmChannel, string> = {
   registration: "FineVu website — product registration",
   "warranty-claim": "FineVu website — warranty claim",
   contact: "FineVu website — contact enquiry",
+  fitment: "FineVu website — fitment enquiry",
 };
 
 /**
@@ -45,7 +46,7 @@ export const CRM_SOURCE: Record<CrmChannel, string> = {
  * APPLIED IN TWO DIFFERENT PLACES, because the paths reach GHL differently:
  *  - `booking`, `registration`, `warranty-claim` — sent in the upsert payload by lib/ghl.ts,
  *                 since those paths call the REST API directly and there is no workflow.
- *  - `retailer`, `contact` — applied by an "Add Contact Tag" action in the GHL workflow,
+ *  - `retailer`, `contact`, `fitment` — applied by an "Add Contact Tag" action in the GHL workflow,
  *                 because those paths post to a workflow inbound webhook and the contact does
  *                 not exist until the workflow's own Create/Update Contact action has run.
  *
@@ -62,4 +63,8 @@ export const CRM_TAG: Record<CrmChannel, string> = {
      CONFIRMED against the live workflow's "Add Contact Tag" action on 2026-09-10; change
      one and you must change the other, and nothing in the build can check it. */
   contact: "contact-enquiry",
+  /* Out-of-network fitment enquiries from the /installation postcode checker (monday
+     13122278576). A quote request, not a booking, so it must not share installation-booking.
+     NOT YET confirmed against a live workflow — the workflow does not exist yet. */
+  fitment: "fitment-enquiry",
 };

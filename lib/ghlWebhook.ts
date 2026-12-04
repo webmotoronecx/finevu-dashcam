@@ -87,6 +87,15 @@ const FORM_WEBHOOKS: Record<string, FormWebhook> = {
       "message",
     ],
   },
+  /* The fitment enquiry on /installation — a customer whose postcode is outside the
+     installer network asking whether their vehicle can still be fitted (monday 13122278576).
+     Its own workflow and tag (`fitment-enquiry`): it is a quote request, not a paid booking,
+     and must not trigger the booking follow-up. */
+  fitment: {
+    env: "GHL_WEBHOOK_FITMENT_URL",
+    channel: "fitment",
+    fields: ["name", "email", "phone", "postcode", "make", "model", "year", "message"],
+  },
 };
 
 /** Whether `formType` names a form we forward at all. Does not check configuration. */

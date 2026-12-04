@@ -1,7 +1,7 @@
 {
  "v": 2,
  "attribution": "Postcode, suburb, state and coordinate data from Matthew Proctor's australianpostcodes (stated CC-BY 4.0): https://github.com/matthewproctor/australianpostcodes — used WITH MODIFICATIONS: non-delivery-area rows are excluded, rows outside mainland AU bounds or whose precise coordinate disagrees with their own postcode centroid by more than 100 km are dropped, and a coverage flag is added. COVERAGE IS NOT FROM THAT DATASET: it is derived from AutoXtreme / Dash Cams R Us service-area polygons and state-supplied service-area drawings.",
- "note": "Generated from data/coverage.csv in the installer-service-areas repo. Do not hand-edit: edit the CSV and re-run scripts/build.py. Coverage is derived by point-in-polygon against the live installer map's service-area polygons (with a documented correction to the NSW polygon), unioned with the state-supplied drawings, then per-postcode overrides. See docs/coverage-findings-2026-08-06.md.",
+ "note": "Generated from data/coverage.csv in the autoxtreme-service-areas repo. Do not hand-edit: edit the CSV and re-run scripts/build.py. Coverage is derived by point-in-polygon against the live installer map's service-area polygons (with a documented correction to the NSW polygon), unioned with the state-supplied drawings, then per-postcode overrides; the Northern Territory is covered state-wide by client instruction (no polygon). See docs/coverage-findings-2026-08-06.md.",
  "rows": [
   [
    "0200",
@@ -7033,7 +7033,7 @@
    "0872",
    "Kalka",
    "SA",
-   1
+   0
   ],
   [
    "5000",
@@ -14041,7 +14041,7 @@
    "0872",
    "Kanpa",
    "WA",
-   1
+   0
   ],
   [
    "6000",

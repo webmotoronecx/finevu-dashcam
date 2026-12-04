@@ -28,22 +28,24 @@
 //     Perth Bc). 1314 Eastern Suburbs Mc, 1481 Hurstville Bc and 0200 Anu now read
 //     unserviced. Harmless either way; nobody types them.
 //   • 7151 Casey (Antarctic base) and 9999 North Pole — RESOLVED, both unserviced.
-//   • NT — was 50 rows, none serviced (the old hard block). Since 2026-09-30 all 51 NT rows
-//     are flagged serviced by hand in the JSON (see NT EXCLUSION — REMOVED below). That edit
-//     must also go into the generator repo's CSV, or the next regeneration reverts it.
+//   • NT — was 49 postcodes, none serviced (the old hard block). Now covered state-wide by
+//     client instruction in the generator itself (STATE_WIDE in autoxtreme-service-areas
+//     scripts/merge_coverage.py, 9d7a9ab), so rebuilds keep it. See NT EXCLUSION — REMOVED.
 //
 // Provenance is now recorded in the file's own `note`: point-in-polygon against the
 // installer map's service-area polygons with a documented NSW correction, unioned with
 // the state-supplied drawings, then per-postcode overrides. ⚠️ The findings document it
-// cites, docs/coverage-findings-2026-08-06.md, lives in the separate installer-service-
-// areas repo and is NOT in this one, so the reasoning behind individual flags cannot be
-// checked from here.
+// cites, docs/coverage-findings-2026-08-06.md, lives in the separate generator repo,
+// autoxtreme-service-areas (github webmotoronecx/autoxtreme-service-areas), NOT in this
+// one. That repo is the source: draw there, `./run.sh --full`, then copy its
+// dist/au-postcodes.json over public/installation/au-postcodes.json. Confirmed by the user
+// on 2026-12-04 as the correct coverage — no longer "pending an IT list".
 //
 // Still true, and the reason this is an ANCHOR rather than an AUTHORITY: this file is
 // where coverage claims are reconciled, and pages must agree with it rather than
-// restating coverage in their own words. Do not hand-edit the JSON — edit the CSV in the
-// generator repo and re-run its build script, or the next regeneration silently reverts
-// you. Narrowing coverage is the safe direction; do not widen it without a source.
+// restating coverage in their own words. Do not hand-edit the JSON — change the polygons,
+// data/overrides.csv or STATE_WIDE in autoxtreme-service-areas and rebuild, or the next
+// copy across silently reverts you. Narrowing coverage is the safe direction; do not widen it without a source.
 
 // ── METRO_COVERAGE — COMMENTED OUT 2026-07-31, DO NOT DELETE ─────────────────
 // The previous 19-range fallback table. Disabled by user decision so that au-postcodes.json
@@ -85,8 +87,9 @@
 // The Northern Territory used to be a hard block (EXCLUDED_STATE / isExcludedPostcode /
 // isExcluded, plus the `excluded` messages): the checker refused NT postcodes and wizard
 // step 2 refused NT addresses. Removed at Tony Noonan's request (monday 13122278195) — NT
-// is now treated as serviceable, and all 49 NT rows in au-postcodes.json were flipped to
-// supported. NT now resolves through the dataset like every other state. Note the
+// is now treated as serviceable: every NT row in au-postcodes.json is covered, generated
+// state-wide by the service-areas repo. NT now resolves through the dataset like every other
+// state. Note the
 // commented-out METRO_COVERAGE restore path above still references isExcludedPostcode and
 // COVERAGE_MESSAGES.excluded; drop those lines if it is ever restored.
 

@@ -34,8 +34,10 @@ const stats = [
 const whatWeBuild = [
   {
     icon: Shield,
-    title: "Evidence you can rely on",
-    body: "Sharp enough footage, day or night, to hold up for insurance claims and as evidence — not just a blurry impression of what happened.",
+    title: "Footage you can rely on",
+    // Not "holds up as evidence": installation-terms.ts says we can't guarantee a
+    // recording is accepted by an insurer, court or police (CA-106).
+    body: "Sharp, clear footage, day or night — the kind of record that helps when you need to show what happened.",
   },
   {
     icon: Clock,
@@ -52,7 +54,7 @@ const whatWeBuild = [
 const commitments = [
   {
     title: "3-Year Australian warranty",
-    body: "Every FineVu main unit is covered for 36 months from the date of purchase, with local warranty support, no shipping units back overseas.",
+    body: "FineVu main units bought new in Australia from FineVu Australia or an authorised retailer are covered for 36 months from the date of purchase, with local warranty support, no shipping units back overseas.",
   },
   {
     title: "Correct AU firmware, always",
@@ -60,7 +62,7 @@ const commitments = [
   },
   {
     title: "Certified local installation",
-    body: "A growing network of certified installers across the metro areas, hardwiring your camera properly for full-time parking protection done right.",
+    body: "A growing network of mobile installers, hardwiring your camera properly for full-time parking protection. Check your postcode on our installation page.",
   },
   {
     title: "A team that actually answers",

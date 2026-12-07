@@ -7,7 +7,7 @@ import { LegalDisclaimers } from '@/components/LegalDisclaimers';
 import { ScrollProgress } from '@/components/ScrollProgress';
 import { articles } from '@/lib/data/articles';
 import {
-  Star, Play,
+  Play,
   ChevronLeft, ChevronRight,
 } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -178,7 +178,7 @@ export default function HomePage() {
         image="/gx4k/hero_2-poster.webp"
 
 
-        eyebrow="FineVu GX4K · 2-Channel UHD"
+        eyebrow="FineVu GX4K · 4K front + Full HD rear"
         title="GX4K"
         sub="The clearest view of the road you’ve ever recorded — front and rear."
         href="/gx4k"
@@ -192,7 +192,7 @@ export default function HomePage() {
         // footage here — these are the compressed desktop/mobile encodes, not the full master.
         video="/gx35/hero_desktop.mp4"
         mobileVideo="/gx35/hero_mobile.mp4"
-        eyebrow="FineVu GX35 · 2-Channel QHD"
+        eyebrow="FineVu GX35 · 2K front + Full HD rear"
         title="GX35"
         sub="QHD 2K clarity in a camera smaller than a credit card — with in-app live view straight from your phone."
         href="/gx35"
@@ -220,7 +220,7 @@ export default function HomePage() {
         <div className="max-w-[1705px] mx-auto px-6 text-center">
           <motion.h2 className={HEAD} {...fadeUp}>We’ll come to you</motion.h2>
           <motion.p className={`${SUB} max-w-[660px] mx-auto mt-4`} {...fadeUp}>
-            Book a FineVu mobile installer to fit your dash cam at home or work, fully hardwired, fully tested, fully covered.
+            Book a FineVu mobile installer to fit your dash cam at home or work, fully hardwired and fully tested.
           </motion.p>
           <motion.div className="mt-8" {...fadeUp}>
             <Link
@@ -247,7 +247,7 @@ export default function HomePage() {
           <motion.div className="text-center max-w-[760px] mx-auto mb-10 md:mb-14" {...fadeUp}>
             <h2 className={HEAD}>Discover how other users<br className="hidden sm:block" /> feel about our dash cams.</h2>
             <p className={`${SUB} mt-5`}>
-              FineVu is built by FINEDIGITAL, an automotive-IT specialist since 1992, and held to a standard the numbers prove.
+              FineVu is built by FINEDIGITAL, an automotive-IT specialist since 1992.
             </p>
           </motion.div>
           <div className="grid md:grid-cols-3 gap-6">
@@ -268,13 +268,10 @@ export default function HomePage() {
                   </div>
                 </div>
                 <p className="text-[#5c6478] text-[15px] leading-[24px] flex-grow">{r.body}</p>
+                {/* No star row: the sourced reviews are quotes only, with no rating, so five
+                    filled stars invented one (CA-107). Add stars back only with a real score. */}
                 <div className="flex items-center justify-between mt-7">
                   <span className="text-[#9a9aa3] text-[14px]">Review on SGcarmart</span>
-                  <div className="flex gap-1">
-                    {[...Array(5)].map((_, s) => (
-                      <Star key={s} className="w-4 h-4 fill-[var(--finevu-orange)] text-[var(--finevu-orange)]" />
-                    ))}
-                  </div>
                 </div>
               </motion.div>
             ))}

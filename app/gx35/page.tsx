@@ -40,7 +40,7 @@ const HERO_BEATS: HeroBeat[] = [
   {
     start: 0.08,
     end: 0.42,
-    kicker: "FineVu GX35 · 2-Channel QHD",
+    kicker: "FineVu GX35 · 2K QHD front + Full HD rear",
     headline: "Perfectly Compact.",
     sub: "QHD 2K clarity from a Sony STARVIS 2 sensor, in a camera smaller than a credit card.",
   },
@@ -117,7 +117,7 @@ const cParked: Card[] = [
   },
   {
     title: "Smart Time-Lapse",
-    body: "Records a lightweight time-lapse while parked, then jumps to full 30fps the instant an impact is detected — up to 1,129 minutes of coverage without filling the card.",
+    body: "Records a lightweight time-lapse while parked, then jumps to full 30fps the instant an impact is detected — up to 1,129 minutes with no data loss (measured on a 32GB card).",
     img: "/gx35/protected-smart.webp",
   },
   {
@@ -414,7 +414,7 @@ const compareRows: [string, string, string][] = [
   ["Max Video", "4K 30fps", "2K 30fps"],
   ["Field of View", "136° front · 143° rear", "147° front · 143° rear"],
   ["GPS", "Built-in", "External antenna (included)"],
-  ["Parking Standby", "+2,325 hrs", "+13,950 hrs"],
+  ["Power Saving Parking (extra recording)", "+2,325 hrs", "+13,950 hrs"],
   ["Processor", "Allwinner V536", "Allwinner V536"],
   ["Warranty", "3 Years", "3 Years"],
 ];
@@ -450,7 +450,7 @@ export default function GX35Page() {
         <motion.div {...fadeUp} className={`${SHELL} mb-12 text-center md:mb-16`}>
           <Head theme="light" pre="Every detail. " grad="In Sharp QHD." className="!text-[30px] md:!text-[46px]" />
           <p className="mx-auto mt-5 max-w-[560px] text-[18px] leading-[1.6] text-[#6E6E73]">
-            2K QHD at 30fps across two channels — licence plates, road signs and low-light
+            2K QHD front and Full HD rear at 30fps — licence plates, road signs and low-light
             intersections rendered with uncompromised clarity.
           </p>
         </motion.div>

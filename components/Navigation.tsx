@@ -25,7 +25,7 @@ const dropdownProducts = [
     name: "GX35",
     subtitle: "Premium 2K Camera · Front & Rear",
     image: "/products/gx35-card.jpg",
-    badge: "2K · Best Value",
+    badge: "2K · Compact",
     badgeClass: "bg-[#0b0b0c]",
   },
 ];

@@ -218,24 +218,28 @@ const baseConfig: SiteConfig = {
     },
   },
 
+  // hero and brandMarquee are rendered by NOTHING today (components/BrandMarquee.tsx is
+  // imported nowhere). Corrected 2026-12-08 so they are safe if anyone wires them up
+  // again: the old text carried "Global leader" (CA-37), rear STARVIS (CA-61),
+  // "4 million+ sold", "Made in Korea" (CA-66) and "Built-in GPS" for both models
+  // (false for the GX35, CA-05). CA-108.
   hero: {
-    headline: "Global leader in dash cam technology.",
-    sub: "What if your dash camera could make your drive safer? 4K brilliance with unrivalled safety — front & rear cameras with SONY STARVIS image sensors.",
+    headline: "FineVu dash cams.",
+    sub: "4K and 2K front cameras with SONY STARVIS sensors and Full HD rear cameras, backed by a 3-year Australian warranty.",
     backgroundImage: "/brand/finevu-hero.jpg",
     theme: "dark",
   },
 
   brandMarquee: {
-    eyebrow: "Trusted by drivers worldwide — 4 million+ sold",
+    eyebrow: "FineVu dash cams in Australia",
     brands: [
       { name: "SONY STARVIS", url: "" },
-      { name: "TRUE 4K UHD", url: "" },
-      { name: "MADE IN KOREA", url: "" },
+      { name: "4K & 2K FRONT", url: "" },
+      { name: "FULL HD REAR", url: "" },
       { name: "3-YEAR WARRANTY", url: "" },
       { name: "ADAS SAFETY", url: "" },
-      { name: "BUILT-IN GPS & WI-FI", url: "" },
-      { name: "24/7 PARKING MODE", url: "" },
-      { name: "4 MILLION+ SOLD", url: "" },
+      { name: "WI-FI APP", url: "" },
+      { name: "PARKING MODE", url: "" },
     ],
   },
 

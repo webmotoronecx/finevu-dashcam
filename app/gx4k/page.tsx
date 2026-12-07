@@ -38,7 +38,7 @@ const HERO_BEATS: HeroBeat[] = [
     {
         start: 0.08,
         end: 0.42,
-        kicker: "FineVu GX4K · 2-Channel UHD",
+        kicker: "FineVu GX4K · 4K UHD front + Full HD rear",
         headline: "4K Begins Here.",
         sub: "The clearest view of the road you’ve ever recorded — front and rear.",
     },
@@ -71,7 +71,7 @@ const detailCards = [
     { title: "3840 × 2160 UHD Front Camera", caption: "Every pixel captured", video: "/gx4k/captured-front-cam.mp4", img: "/gx4k/captured-front-cam-poster.webp" },
     { title: "Sony STARVIS IMX515", caption: "8.5MP · F/1.8 · crystal-clear detail", img: "/gx4k/captured-starvis.webp" },
     { title: "Auto Night Vision", caption: "AI-controlled, always-on HDR mode", video: "/gx4k/captured-night.mp4", img: "/gx4k/captured-night-poster.webp" },
-    { title: "AI Heat Monitoring", caption: "Auto power-save if temps spike", img: "/gx4k/captured-ai-heat.webp" },
+    { title: "AI Heat Monitoring", caption: "Auto power-save if temps spike while parked", img: "/gx4k/captured-ai-heat.webp" },
     { title: "136°/143° Field of View", caption: "Front & Rear", img: "/gx4k/captured-front-rear.webp" },
 ];
 
@@ -108,12 +108,12 @@ const cParked: Card[] = [
     },
     {
         title: "Time-Lapse",
-        body: "Compresses long parked hours into a lightweight time-lapse — up to 743 minutes of coverage without filling the card.",
+        body: "Compresses long parked hours into a lightweight time-lapse — up to 743 minutes with no data loss (measured on a 32GB card).",
         img: "/gx4k/protected-smart-time.webp",
     },
     {
         title: "AI Heat Monitoring",
-        body: "Built-in temperature sensing powers the camera down before heat becomes a risk — protection made for hot climates and long summer parks.",
+        body: "Built-in temperature sensing powers the camera down in parking mode before heat becomes a risk — protection made for hot climates and long summer parks.",
         img: "/gx4k/protected-ai-heating.webp",
     },
 ];
@@ -334,7 +334,7 @@ const specRows: [string, string][] = [
     ["Processor", "Dual-core"],
     ["Night vision", "HDR auto night vision (AI-controlled)"],
     ["Recording modes", "Continuous · Impact · Emergency · Parking (motion + impact) · Time-lapse"],
-    ["Parking mode", "Power Saving Parking — up to 98% less power, +2,325 standby hours"],
+    ["Parking mode", "Power Saving Parking — up to 98% less power, +2,325 more recording hours"],
     ["Driver assistance", "ADAS Plus — FVMA (Front Vehicle Motion Alert) · LDWS (Lane Departure Warning)"],
     ["Connectivity", "Built-in dual-band Wi-Fi (2.4/5GHz) · Built-in GPS"],
     ["Storage", "microSD up to 256 GB · Format Free 2.0 · Memory allocation"],
@@ -352,7 +352,7 @@ const compareRows: [string, string, string][] = [
     ["Max Video", "4K 30fps", "2K 30fps"],
     ["Field of View", "136° front · 143° rear", "147° front · 143° rear"],
     ["GPS", "Built-in", "External antenna (included)"],
-    ["Parking Standby", "+2,325 hrs", "+13,950 hrs"],
+    ["Power Saving Parking (extra recording)", "+2,325 hrs", "+13,950 hrs"],
     ["Processor", "Allwinner V536", "Allwinner V536"],
     ["Warranty", "3 Years", "3 Years"],
 ];
@@ -477,7 +477,7 @@ export default function GX4KPage() {
                 <motion.div {...fadeUp} className={`${SHELL} mb-12 text-center md:mb-16`}>
                     <Head pre="Every detail. " grad="Captured in Ultra HD." className="!text-[30px] md:!text-[46px]" />
                     <p className={`mx-auto mt-5 max-w-[560px] ${BODY} text-center`}>
-                        4K UHD at 30fps across two channels — licence plates, road signs and low-light intersections rendered with uncompromised clarity.
+                        4K UHD front and Full HD rear at 30fps — licence plates, road signs and low-light intersections rendered with uncompromised clarity.
                     </p>
                 </motion.div>
 

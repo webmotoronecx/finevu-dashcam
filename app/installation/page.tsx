@@ -82,7 +82,7 @@ const FAQS = [
   { q: "Why is hardwire the standard install?", a: "Hardwiring connects your FineVu to the vehicle’s fuse box using the hardwire kit already included in your box, so the camera can keep recording while the ignition is off. It unlocks parking mode and FineVu’s battery protection system, which powers the camera down before your car’s battery runs low — and it’s the part that genuinely benefits from professional hands. If you only want recording while driving, the included power cable is a simple plug-in DIY setup, so there’s no need to book an install for that." },
   { q: "Is it safe for my vehicle’s electronics?", a: "Yes. Our installers use non-invasive fuse-tap connections matched to your vehicle — factory wiring is never cut or spliced. Cabling is routed behind existing trim, and everything is tested before handover, so your car’s electronics and manufacturer warranty stay protected." },
   { q: "How much does it cost?", a: "Installation is one flat rate of $275, including GST — every vehicle, whether you’ve chosen the GX4K or GX35. It covers the full front-and-rear hardwire installation, configuration and system test. The $275 is paid at the time of booking, and your tax receipt is emailed to you as soon as payment clears." },
-  { q: "What areas are covered?", a: "Our network covers all major metro areas and a growing list of regional centres, and we’re expanding. If we can’t reach you right now, we’ll let you know promptly and help you find a suitable local option." },
+  { q: "What areas are covered?", a: "Our mobile installers cover a growing network of areas. Enter your postcode in the checker on this page to see whether we cover yours. If we don’t yet, send us a fitment enquiry from the checker and we’ll get back to you." },
   { q: "Can I reschedule or cancel my booking?", a: "Of course. Plans change — just call us on 1800 818 288 at least 24 hours before your appointment and we’ll move it to a time that suits. There’s no fee to reschedule with notice." },
 ];
 
@@ -684,7 +684,7 @@ function BookingWizard() {
               </div>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <div><label htmlFor="wiz-email" className={FIELD_LABEL}>Email address<RequiredDot /></label><input id="wiz-email" aria-required="true" aria-invalid={invalid.email || undefined} aria-describedby={invalid.email ? "wiz-email-err" : undefined} name="email" autoComplete="email" className={INPUT} placeholder="Email address" inputMode="email" value={form.email} onChange={(e) => set("email", e.target.value)} />{invalid.email && <p id="wiz-email-err" className={ERR}>Enter a valid email address.</p>}</div>
-                <div><label htmlFor="wiz-retailer" className={FIELD_LABEL}>Where did you purchase? <span className="font-normal text-[#9c9ca3]">(optional)</span></label><input id="wiz-retailer" name="retailer" className={INPUT} placeholder="e.g. JB Hi-Fi, Autobarn" value={form.retailer} onChange={(e) => set("retailer", e.target.value)} /></div>
+                <div><label htmlFor="wiz-retailer" className={FIELD_LABEL}>Where did you purchase? <span className="font-normal text-[#9c9ca3]">(optional)</span></label><input id="wiz-retailer" name="retailer" className={INPUT} placeholder="e.g. store or website name" value={form.retailer} onChange={(e) => set("retailer", e.target.value)} /></div>
               </div>
               <span className={FLABEL}>Your vehicle</span>
               <div className="grid gap-4 sm:grid-cols-3">
@@ -1012,19 +1012,19 @@ function ServiceArea() {
           {!open && (
             <motion.div key="map" layout initial={{ opacity: 0, x: -48 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -48 }} className="flex justify-center">
               <div className="relative aspect-[1102/1036] w-full max-w-[400px]">
-                <Image src="/installation/aus-map.webp" alt="Map of Australia showing FineVu installation coverage" fill sizes="(max-width:768px) 80vw, 400px" className="object-contain" />
+                <Image src="/installation/aus-map.webp" alt="Map of Australia" fill sizes="(max-width:768px) 80vw, 400px" className="object-contain" />
               </div>
             </motion.div>
           )}
           {/* layout="position" — the checker keeps its width, so animate position only and
               avoid the text stretching that a size animation would cause. */}
           <motion.div key="checker" layout="position">
-            <h3 className="text-[22px] font-semibold leading-[33px] text-[#1d1d1f]">A growing national installer network</h3>
-            <p className="mt-3.5 text-[18px] leading-[27px] tracking-[-0.4395px] text-[#5b5e66]">FineVu certified installers operate across major metropolitan areas with regional coverage expanding monthly. Enter your postcode to check availability in your area.</p>
-            <div className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-[12px] leading-[18px] text-[#5b5e66]">
-              <span className="flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-[5px] bg-[var(--finevu-orange)]" />Metro coverage now</span>
-              <span className="flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-[5px] bg-[#9a9da5]" />Regional — confirmed at booking</span>
-            </div>
+            <h3 className="text-[22px] font-semibold leading-[33px] text-[#1d1d1f]">A growing installer network</h3>
+            <p className="mt-3.5 text-[18px] leading-[27px] tracking-[-0.4395px] text-[#5b5e66]">Our mobile installers cover a growing network of areas. Enter your postcode to check whether we install in yours.</p>
+            {/* The "Metro coverage now / Regional — confirmed at booking" legend was removed
+                2026-12-08 (CA-103): coverage is postcode-by-postcode (about 57% of AU
+                postcodes), not metro-vs-regional, so the checker is the only honest answer. */}
+            <div className="mt-6" />
             <PostcodeCheck enquiring={open} onEnquire={setEnquiryPc} onReset={() => setEnquiryPc(null)} />
           </motion.div>
           {open && (
@@ -1083,7 +1083,7 @@ export default function Page() {
       {/* What's included */}
       <section className="bg-white py-24 md:py-[96px]" data-nav-theme="light">
         <div className="mx-auto max-w-[772px] px-6">
-          <h2 className="mb-14 text-center text-[32px] font-semibold leading-[40px] tracking-[-0.5px] text-[#1d1d1f] md:text-[48px] md:leading-[60px]">One install. Everything covered.</h2>
+          <h2 className="mb-14 text-center text-[32px] font-semibold leading-[40px] tracking-[-0.5px] text-[#1d1d1f] md:text-[48px] md:leading-[60px]">One install. Professionally done.</h2>
           <ul className="grid gap-[24px]">
             {INCLUDED.map((it, i) => (
               <motion.li key={it.title} {...fadeUp} transition={{ duration: 0.45, delay: i * 0.05 }} className="flex items-start gap-[16px]">
@@ -1098,7 +1098,7 @@ export default function Page() {
       {/* Service area */}
       <section id="service-area" className="scroll-mt-24 bg-white pb-24 md:pb-[96px]" data-nav-theme="light">
         <div className="mx-auto max-w-[1000px] px-6">
-          <h2 className="mb-11 text-center text-[32px] font-semibold leading-[40px] tracking-[-0.5px] text-[#1d1d1f] md:text-[48px] md:leading-[60px]">Installers near you. Australia-wide.</h2>
+          <h2 className="mb-11 text-center text-[32px] font-semibold leading-[40px] tracking-[-0.5px] text-[#1d1d1f] md:text-[48px] md:leading-[60px]">Installers near you. Check your postcode.</h2>
           <ServiceArea />
         </div>
       </section>

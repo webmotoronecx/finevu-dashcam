@@ -115,11 +115,11 @@ const regPanels = [
     },
     {
         title: "Warranty",
-        body: "Every FineVu dash cam is covered by our 3-year Australian warranty, no matter which authorised retailer you purchased from. Keep your receipt as proof of purchase.",
+        body: "FineVu dash cams bought new in Australia from FineVu Australia or an authorised Australian retailer are covered by our 3-year Australian warranty. Keep your proof of purchase.",
         items: [
-            "Submit a claim with your model, serial number and receipt",
-            "Our technicians assess and repair or replace",
-            "Return shipping included on approved claims",
+            "Submit a claim with your model, serial number and proof of purchase",
+            "We assess it and, at our option, repair or replace",
+            "Return postage covered or reimbursed on approved claims",
         ],
         cta: "Start a Warranty Claim",
         href: "/warranty-claim",
@@ -275,7 +275,7 @@ export default function Page() {
                             How can we help?
                         </h2>
                         <p className="mt-4 text-[18px] leading-[1.6] text-[#6b6b72]">
-                            Get in touch with our team, or find manuals, firmware and troubleshooting for your FineVu dash cam below.
+                            Get in touch with our team, or find firmware, guides and troubleshooting for your FineVu dash cam below.
                         </p>
                     </motion.div>
                     <div className="mx-auto grid max-w-[820px] gap-[22px] sm:grid-cols-2">
@@ -313,7 +313,7 @@ export default function Page() {
                             Select your dash cam
                         </h2>
                         <p className="mt-4 text-[18px] leading-[1.6] text-[#6b6b72]">
-                            Tap your model to open its support hub. Manuals, firmware, quick start guides and model FAQs, all in one place.
+                            Tap your model to open its support hub: firmware, manuals and guides for your camera.
                         </p>
                     </motion.div>
                     <ModelHubs />

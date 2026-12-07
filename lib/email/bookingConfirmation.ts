@@ -85,7 +85,7 @@ export function renderBookingConfirmation(input: ConfirmationInput) {
     ...rows.map(([k, v]) => `${k}: ${v}`),
     ``,
     `TAX INVOICE`,
-    `${BUSINESS.legalName} trading as ${BUSINESS.tradingAs}`,
+    `${BUSINESS.legalName} trading as ${BUSINESS.tradingAs} (${BUSINESS.brand})`,
     `ABN ${BUSINESS.abn}`,
     ...money.map(([k, v]) => `${k}: ${v}`),
     ``,
@@ -117,7 +117,7 @@ export function renderBookingConfirmation(input: ConfirmationInput) {
 
   <h2 style="font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:#9c9ca3;margin:32px 0 4px">Tax invoice</h2>
   <p style="margin:0 0 12px;font-size:13px;color:#6e6e73">
-    ${escapeHtml(BUSINESS.legalName)} trading as ${escapeHtml(BUSINESS.tradingAs)}<br>
+    ${escapeHtml(BUSINESS.legalName)} trading as ${escapeHtml(BUSINESS.tradingAs)} (${escapeHtml(BUSINESS.brand)})<br>
     ABN ${escapeHtml(BUSINESS.abn)}
   </p>
   <table style="width:100%;border-collapse:collapse;font-size:14px">

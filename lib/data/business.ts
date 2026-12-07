@@ -6,23 +6,30 @@
 // typo.
 
 /**
- * ⚠️ PLACEHOLDER — NOT A REAL ABN. Must be replaced before the first live payment.
+ * The seller's ABN, from docs/content-sources/general.txt ("ABN: 31 097 188 219") and the
+ * Terms anchor (installation-terms.ts §1). CA-101.
  *
  * For a sale over $82.50 including GST the ATO requires a tax invoice to carry the
- * seller's identity and ABN, and $275 is well over that. `/installation` promises the
- * customer a tax receipt and installation-terms.ts states prices include GST, so shipping
- * this placeholder would mean issuing invoices that are not valid tax invoices.
- *
- * Replace with the ABN of the entity that actually receives the money, and set the same
- * value on the Stripe account so Stripe's own invoice matches ours.
+ * seller's identity and ABN, and $275 is well over that. An ABN is public, not a secret,
+ * so it lives in code; BUSINESS_ABN can still override it per environment. Set the same
+ * value on the Stripe account so Stripe's own receipt matches ours.
  */
+export const BUSINESS_ABN = "31 097 188 219";
+
+/** The old placeholder. Kept only so abnIsPlaceholder() can catch an env var still set to it. */
 export const ABN_PLACEHOLDER = "00 000 000 000";
 
 export const BUSINESS = {
-  /** Registered name of the entity taking payment. Verify against the ABR record. */
-  legalName: "AutoXtreme Pty Ltd",
-  tradingAs: "FineVu Australia",
-  abn: process.env.BUSINESS_ABN || ABN_PLACEHOLDER,
+  /**
+   * The entity the customer contracts with and pays: Motor One Group Pty Ltd, trading as
+   * AutoXtreme, operating FineVu Australia (general.txt:7-8; installation-terms.ts §1-2).
+   * Until 2026-12-08 this said "AutoXtreme Pty Ltd trading as FineVu Australia", which
+   * named a different company from the one in the Terms.
+   */
+  legalName: "Motor One Group Pty Ltd",
+  tradingAs: "AutoXtreme",
+  brand: "FineVu Australia",
+  abn: process.env.BUSINESS_ABN || BUSINESS_ABN,
   /**
    * Whether that entity is registered for GST — separate from holding an ABN, and
    * mandatory above $75k turnover. If it is NOT registered the invoice must not show a

@@ -22,10 +22,13 @@ const fadeUp = {
 };
 
 const stats = [
-  { img: "/about/trust-no1.webp", cap: ["No. 1 dash cam brand", "by sales in Korea"] },
-  { img: "/about/trust-warranty.webp", cap: ["3-Year Warranty", "[1]"] },
-  { img: "/about/trust-founded.webp", cap: ["Founded in", "Gyeonggi-do, Korea"] },
-  { img: "/about/trust-defect.webp", cap: ["<0.2% defect rate across", "in-house production"] },
+  // `alt` describes the PICTURE, not the caption: the caption is already real text over the
+  // card, so repeating it would make a screen reader say it twice. The alt is for image
+  // search and for anyone the image fails to load for.
+  { img: "/about/trust-no1.webp", alt: "Orange FineVu No.1 badge", cap: ["No. 1 dash cam brand", "by sales in Korea"] },
+  { img: "/about/trust-warranty.webp", alt: "A large orange number 3 behind a FineVu front and rear camera", cap: ["3-Year Warranty", "[1]"] },
+  { img: "/about/trust-founded.webp", alt: "FineVu 128GB and 64GB microSD cards", cap: ["Founded in", "Gyeonggi-do, Korea"] },
+  { img: "/about/trust-defect.webp", alt: "FineVu hardwire kit and power cable", cap: ["<0.2% defect rate across", "in-house production"] },
 ];
 
 const whatWeBuild = [
@@ -109,14 +112,14 @@ function Split({
 }
 
 /* Dark stat card with image fill and caption over a bottom gradient; aspect ratios from Figma */
-function StatCard({ img, cap, aspect }: { img: string; cap: string[]; aspect: number }) {
+function StatCard({ img, alt, cap, aspect }: { img: string; alt: string; cap: string[]; aspect: number }) {
   return (
     <motion.div
       {...fadeUp}
       className="relative flex items-end justify-center overflow-hidden rounded-[32px] transition-shadow duration-300 hover:shadow-[0_0_36px_4px_rgba(244,121,42,0.5)]"
       style={{ aspectRatio: aspect, background: "linear-gradient(160deg,#1B1B1E,#0B0B0C)" }}
     >
-      <Image src={img} alt="" fill sizes="(max-width:640px) 100vw, 540px" className="object-cover" />
+      <Image src={img} alt={alt} fill sizes="(max-width:640px) 100vw, 540px" className="object-cover" />
       <div className="absolute inset-0" style={{ background: "linear-gradient(180deg,transparent 45%,rgba(0,0,0,.6))" }} />
       <span className="relative z-[2] px-5 pb-7 text-center text-[22px] font-semibold leading-[30px] text-white [text-shadow:0_2px_14px_rgba(0,0,0,.55)] md:text-[24px] md:leading-[32px]">
         {cap[0]}
@@ -168,12 +171,12 @@ export default function Page() {
           <SectionHead title="Small country. Big trust." sub="The numbers behind three decades of dash cam engineering." />
           <div className="mx-auto max-w-[1040px] space-y-4">
             <div className="grid gap-4 sm:grid-cols-[1.327fr_1fr]">
-              <StatCard img={stats[0].img} cap={stats[0].cap} aspect={1.217} />
-              <StatCard img={stats[1].img} cap={stats[1].cap} aspect={0.917} />
+              <StatCard img={stats[0].img} alt={stats[0].alt} cap={stats[0].cap} aspect={1.217} />
+              <StatCard img={stats[1].img} alt={stats[1].alt} cap={stats[1].cap} aspect={0.917} />
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <StatCard img={stats[2].img} cap={stats[2].cap} aspect={1.6} />
-              <StatCard img={stats[3].img} cap={stats[3].cap} aspect={1.6} />
+              <StatCard img={stats[2].img} alt={stats[2].alt} cap={stats[2].cap} aspect={1.6} />
+              <StatCard img={stats[3].img} alt={stats[3].alt} cap={stats[3].cap} aspect={1.6} />
             </div>
           </div>
         </div>

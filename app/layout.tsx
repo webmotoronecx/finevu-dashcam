@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navigation } from "@/components/Navigation";
 import { ComingSoonGate } from "@/components/ComingSoonGate";
 import { siteConfig } from "@/config/site.config";
+import { SITE_URL } from "@/lib/seo";
 import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({
@@ -25,8 +26,17 @@ const geistMono = Geist_Mono({
 // noindex directive, so we deliberately do NOT "Disallow: /".
 export const isIndexable = process.env.SITE_INDEXABLE === "true";
 
+// Pages set their own title, description and canonical via pageMetadata() (lib/seo.ts);
+// this is the fallback and the template. The title no longer carries siteConfig.tagline:
+// "Global leader in dash cam technology" is unsourced (CA-37) and was shipping in every
+// page's <title>. No canonical here on purpose: a root-level canonical is inherited by
+// every page that doesn't set one, which would tell Google they are all the homepage.
 export const metadata: Metadata = {
-  title: `${siteConfig.name} — ${siteConfig.tagline}`,
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "FineVu Australia | 4K & 2K Dash Cams",
+    template: `%s | ${siteConfig.name} Australia`,
+  },
   description: siteConfig.description,
   robots: isIndexable
     ? { index: true, follow: true }

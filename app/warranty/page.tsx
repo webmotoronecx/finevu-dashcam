@@ -3,7 +3,8 @@ import { PolicyDocument } from "@/components/PolicyDocument";
 import { warrantyMeta, warrantySections } from "@/lib/data/warranty";
 
 export const metadata: Metadata = {
-  title: "Warranty Policy | FineVu Australia",
+  title: "Warranty Policy",
+  alternates: { canonical: "/warranty" },
   description:
     "The FineVu Australia Limited Warranty — voluntary warranty periods, what is covered, how to make a claim, and your Australian Consumer Law rights.",
 };

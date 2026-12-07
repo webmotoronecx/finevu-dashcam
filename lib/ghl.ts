@@ -239,12 +239,25 @@ export async function upsertContact(input: ContactInput): Promise<string> {
          and filtering is what stops a campaign aimed at "all contacts" mailing wholesale
          pricing to homeowners. */
       source: CRM_SOURCE[input.channel],
-      tags: [CRM_TAG[input.channel]],
+      // NO `tags` here. /contacts/upsert REPLACES the contact's whole tag list rather than
+      // adding to it — verified against the live location on 2026-12-07: a contact tagged
+      // warranty-claim + retailer-application + a probe tag was left with ONLY the upserted
+      // tag. A repeat customer would silently drop out of every Smart List their earlier
+      // submissions put them in (a booking customer who registers loses
+      // installation-booking). The tag is added below via the additive tags endpoint.
     },
   });
 
   const id = data.contact?.id;
   if (!id) throw new Error("GHL upsert returned no contact id");
+
+  // Additive: POST /contacts/:id/tags appends and leaves existing tags (incl. ones the GHL
+  // workflows add, e.g. fitment-enquiry) untouched.
+  await ghlFetch(`/contacts/${encodeURIComponent(id)}/tags`, {
+    method: "POST",
+    version: CONTACTS_VERSION,
+    body: { tags: [CRM_TAG[input.channel]] },
+  });
   return id;
 }
 

@@ -251,8 +251,13 @@ async function run() {
   eq("another customer on the same slot is refused", other.status, 409);
   eq("  with reason slot_taken", other.data?.reason, "slot_taken");
 
+  // NT became serviceable on 2026-09-30 (monday 13122278195, CA-12), so an NT address must
+  // now BOOK. It shares `slot` with the hold above, so it is refused as slot_taken unless
+  // that hold is the same customer's — either way it is not refused for being in NT.
   const nt = await post("/api/booking/create", { ...payload(slot), stateAu: "NT", postcode: "0800" }, "10.1.0.4");
-  eq("NT postcode is refused", nt.status, 422);
+  if (nt.data?.appointmentId) created.appointments.add(nt.data.appointmentId);
+  check("NT postcode is not refused for being NT", nt.status !== 422 && nt.data?.reason !== "excluded",
+    `status ${nt.status}${nt.data?.reason ? `, reason ${nt.data.reason}` : ""}`);
 
   const bad = await post("/api/booking/create", { ...payload(slot), email: "nope" }, "10.1.0.5");
   eq("invalid email is refused", bad.status, 400);

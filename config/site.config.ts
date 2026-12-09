@@ -159,7 +159,7 @@ const baseConfig: SiteConfig = {
     "Premium 4K & 2K front and rear dash cams with SONY STARVIS image sensors. Engineered in Korea, backed by a 3-year Australian warranty.",
 
   contact: {
-    phone: "1800 818 288",
+    phone: "1800 346 388",
     distributor: "AutoXtreme",
     distributorUrl: "https://autoxtreme.com.au",
     warranty: "3-Year Australian Warranty",

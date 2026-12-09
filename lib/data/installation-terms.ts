@@ -817,7 +817,7 @@ export const installationTermsSections: PolicySection[] = [
           "Level 9, 3 Nexus Court",
           "Mulgrave VIC 3170",
           "Australia",
-          "Telephone: 1800 818 288",
+          "Telephone: 1800 346 388",
           "Email: support@finevuaustralia.com.au",
         ],
       },

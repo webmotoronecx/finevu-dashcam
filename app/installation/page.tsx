@@ -83,7 +83,7 @@ const FAQS = [
   { q: "Is it safe for my vehicle’s electronics?", a: "Yes. Our installers use non-invasive fuse-tap connections matched to your vehicle — factory wiring is never cut or spliced. Cabling is routed behind existing trim, and everything is tested before handover, so your car’s electronics and manufacturer warranty stay protected." },
   { q: "How much does it cost?", a: "Installation is one flat rate of $275, including GST — every vehicle, whether you’ve chosen the GX4K or GX35. It covers the full front-and-rear hardwire installation, configuration and system test. The $275 is paid at the time of booking, and your tax receipt is emailed to you as soon as payment clears." },
   { q: "What areas are covered?", a: "Our mobile installers cover a growing network of areas. Enter your postcode in the checker on this page to see whether we cover yours. If we don’t yet, send us a fitment enquiry from the checker and we’ll get back to you." },
-  { q: "Can I reschedule or cancel my booking?", a: "Of course. Plans change — just call us on 1800 818 288 at least 24 hours before your appointment and we’ll move it to a time that suits. There’s no fee to reschedule with notice." },
+  { q: "Can I reschedule or cancel my booking?", a: "Of course. Plans change — just call us on 1800 346 388 at least 24 hours before your appointment and we’ll move it to a time that suits. There’s no fee to reschedule with notice." },
 ];
 
 const hintColor: Record<string, string> = { ok: "text-[#1E9E5A]", warn: "text-[#C77700]", err: "text-[#D93816]", "": "text-[#6e6e73]" };
@@ -604,7 +604,7 @@ function BookingWizard() {
               {avail.status === "error" ? (
                 <p className="text-[15px] leading-[1.6] text-[#D93816]">
                   We couldn’t load available installation dates just now. Please try again in a moment, or call{" "}
-                  <a href="tel:1800818288" className="font-semibold underline">1800 818 288</a> and we’ll book you in.
+                  <a href="tel:1800346388" className="font-semibold underline">1800 346 388</a> and we’ll book you in.
                 </p>
               ) : (
                 <div className="grid grid-cols-7 gap-1.5 sm:gap-2" role="group" aria-labelledby="wiz-date-label" aria-busy={avail.status === "loading"}>
@@ -637,7 +637,7 @@ function BookingWizard() {
                 <p className="mt-3 text-[13px] leading-[1.6] text-[#6e6e73]">
                   Showing every date our installers are free, through {lastBookable}. Need a
                   later booking? Call{" "}
-                  <a href="tel:1800818288" className="font-semibold text-[var(--finevu-orange)]">1800 818 288</a>.
+                  <a href="tel:1800346388" className="font-semibold text-[var(--finevu-orange)]">1800 346 388</a>.
                 </p>
               )}
               {avail.status === "loading" && (

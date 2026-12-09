@@ -153,7 +153,7 @@ export function renderAutoReply(input: AutoReplyInput): { subject: string; text:
 
   <p style="color:#6e6e73;line-height:1.6;margin:28px 0 0;font-size:14px">
     This address isn't monitored, so please don't reply to it. If you have questions, call
-    <a href="tel:1800818288" style="color:#F26522">${escapeHtml(BUSINESS.supportPhone)}</a>
+    <a href="tel:1800346388" style="color:#F26522">${escapeHtml(BUSINESS.supportPhone)}</a>
     or use the <a href="https://${escapeHtml(BUSINESS.website)}/contact" style="color:#F26522">contact form</a>.
   </p>
   <p style="color:#9c9ca3;line-height:1.6;margin:16px 0 0;font-size:12.5px">

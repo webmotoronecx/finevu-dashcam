@@ -18,7 +18,7 @@
 //
 // ONE line had to change anyway: "reply to the confirmation email" was false. Customer
 // confirmations are NO-REPLY BY DESIGN — settled 2026-08-17, not a workaround. The bullet
-// points at the phone number instead: "Questions? You can call us on 1800 818 288."
+// points at the phone number instead: "Questions? You can call us on 1800 346 388."
 //
 // Do NOT reintroduce reply wording here. It is a product decision now, not a limitation
 // waiting on DNS, so a mailbox appearing later does not license changing it back. The
@@ -50,7 +50,7 @@ const BODY = "We've received your submission and sent a confirmation to your ema
 
 const NEXT = [
   "We'll review your submission and be in touch if we need anything else.",
-  "Questions? You can call us on 1800 818 288.",
+  "Questions? You can call us on 1800 346 388.",
 ];
 
 const FOOTNOTE =

@@ -431,7 +431,7 @@ export default function Page() {
               ))}
             </ul>
             <div className="rounded-[12px] border border-[#e7e7e3] bg-[#f6f6f4] px-5 py-4 text-[15.2px] leading-[1.55] text-[#5b5e66]">
-              <b className="text-[#1d1d1f]">FineVu is distributed in Australia by AutoXtreme.</b> Your application and wholesale account are managed by the distributor. Prefer to talk first? Call 1800 818 288.
+              <b className="text-[#1d1d1f]">FineVu is distributed in Australia by AutoXtreme.</b> Your application and wholesale account are managed by the distributor. Prefer to talk first? Call 1800 346 388.
             </div>
           </motion.div>
           <RetailerForm />

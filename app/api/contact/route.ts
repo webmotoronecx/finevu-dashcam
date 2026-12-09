@@ -230,7 +230,7 @@ export async function POST(req: Request) {
     // complete. Telling them to "try the check again" would be a dead end, so the message
     // routes them to a channel that works while someone fixes the deploy.
     return NextResponse.json(
-      { ok: false, error: "We can't accept form submissions right now. Please call 1800 818 288 or email support@finevuaustralia.com.au." },
+      { ok: false, error: "We can't accept form submissions right now. Please call 1800 346 388 or email support@finevuaustralia.com.au." },
       { status: 503 },
     );
   }

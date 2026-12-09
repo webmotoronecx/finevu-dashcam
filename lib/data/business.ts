@@ -46,7 +46,7 @@ export const BUSINESS = {
    */
   supportEmail:
     process.env.CONTACT_TO_EMAIL?.split(",")[0]?.trim() || "support@finevuaustralia.com.au",
-  supportPhone: "1800 818 288",
+  supportPhone: "1800 346 388",
   website: "finevuaustralia.com.au",
 } as const;
 
